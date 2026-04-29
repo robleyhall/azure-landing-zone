@@ -1,0 +1,18 @@
+%% Module 04 — Start-Small ALZ canonical RG layout
+flowchart LR
+  SUB[(Subscription)]:::scope
+  ID[rg-alzlab-identity-*]:::rg
+  NET[rg-alzlab-network-*]:::rg
+  MGT[rg-alzlab-management-*]:::rg
+  APP[rg-alzlab-app01-*]:::rg
+  POLS[(Audit-only initiative-equivalent:<br/>secure-storage, no-public-blob, network-watcher)]:::pol
+
+  SUB --- ID
+  SUB --- NET
+  SUB --- MGT
+  SUB --- APP
+  SUB --- POLS
+
+  classDef scope fill:#e0f7fa,stroke:#006064;
+  classDef rg fill:#e3f2fd,stroke:#1976d2;
+  classDef pol fill:#fce4ec,stroke:#c2185b;

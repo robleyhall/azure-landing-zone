@@ -1,0 +1,14 @@
+%% Module 03 — Core platform shared services
+flowchart LR
+  RG[rg-alzlab-platform-*]:::rg
+  LAW[Log Analytics<br/>PerGB2018, 30d retention]:::res
+  KV[Key Vault<br/>RBAC-auth, soft-delete 7d]:::res
+  DEF[(Defender for Cloud<br/>VM tier = Free)]:::pol
+
+  RG --- LAW
+  RG --- KV
+  DEF -. subscription scope .- RG
+
+  classDef rg fill:#e3f2fd,stroke:#1976d2;
+  classDef res fill:#fff3e0,stroke:#f57c00;
+  classDef pol fill:#fce4ec,stroke:#c2185b;

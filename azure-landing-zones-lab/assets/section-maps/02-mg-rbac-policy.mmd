@@ -1,0 +1,27 @@
+%% Module 02 — RBAC + Policy primitives
+flowchart TB
+  subgraph subscope[Subscription scope]
+    ROLE[(Custom role:<br/>ALZ Lab Operator)]:::pol
+    POLDEF[(Custom policyDefinition:<br/>deny-public-ip)]:::pol
+    POLASN[(policyAssignment:<br/>audit-public-ip)]:::pol
+    RG[rg-alzlab-governance-*]:::rg
+    USER[(Optional: user/group)]:::user
+  end
+
+  POLASN -- references --> POLDEF
+  USER  -. optional roleAssignment .-> ROLE
+
+  subgraph mgvariant[Real-MG variant — modules/02-mg-rbac-policy/real-mg/]
+    direction LR
+    PMG[mg-alzlab-platform-*]:::mg
+    LMG[mg-alzlab-landingzones-*]:::mg
+    POLMG[(MG-scope policy:<br/>require-costcenter)]:::pol
+    PMG --- POLMG
+    LMG --- POLMG
+  end
+
+  classDef scope fill:#e0f7fa,stroke:#006064;
+  classDef pol fill:#fce4ec,stroke:#c2185b;
+  classDef rg fill:#e3f2fd,stroke:#1976d2;
+  classDef user fill:#fff8e1,stroke:#f57f17;
+  classDef mg fill:#ede7f6,stroke:#512da8;
